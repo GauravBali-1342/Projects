@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ClayCup Cafe - Baramulla</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Syne:wght@400;600;800&family=DM+Mono&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --clay: #c4622d;
+    --clay-light: #e8845a;
+    --espresso: #1a0e08;
+    --cream: #fdf6ed;
+    --gold: #d4a843;
+    --gold-light: #f0c96b;
+    --terracotta: #a84b2a;
+    --warm-white: #fff9f3;
+    --dark-brown: #120a04;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor-dot {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 2px solid var(--clay-light);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(26,14,8,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--clay-light); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream); opacity: 0.8;
+    text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 30% 50%, rgba(196,98,45,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(212,168,67,0.1) 0%, transparent 50%),
+                var(--espresso);
+  }
+
+  /* FLOATING FOOD ITEMS */
+  .food-float {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    animation: floatGeneral 6s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+  }
+
+  .food-coffee { top: 12%; left: 5%; animation-duration: 7s; animation-delay: 0s; }
+  .food-pizza { top: 20%; right: 4%; animation-duration: 8s; animation-delay: -2s; }
+  .food-bowl { bottom: 20%; left: 3%; animation-duration: 6.5s; animation-delay: -4s; }
+  .food-donut { bottom: 25%; right: 6%; animation-duration: 9s; animation-delay: -1s; }
+  .food-chili { top: 55%; left: 8%; animation-duration: 7.5s; animation-delay: -3s; }
+  .food-cup2 { top: 70%; right: 3%; animation-duration: 6s; animation-delay: -5s; }
+  .food-naan { top: 42%; right: 10%; animation-duration: 8.5s; animation-delay: -1.5s; }
+
+  @keyframes floatGeneral {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-22px) rotate(3deg); }
+    66% { transform: translateY(-10px) rotate(-2deg); }
+  }
+
+  /* STEAM ANIMATION */
+  .steam-path {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 0;
+    animation: steamRise 2.5s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .steam-path:nth-child(2) { animation-delay: 0.4s; }
+  .steam-path:nth-child(3) { animation-delay: 0.8s; }
+  @keyframes steamRise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    30% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-18px) scaleX(1.3); }
+  }
+
+  /* PIZZA SPIN */
+  .pizza-slice {
+    animation: pizzaWiggle 3s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  @keyframes pizzaWiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* HERO CONTENT */
+  .hero-content {
+    position: relative; z-index: 5;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 2rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,168,67,0.4);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideDown 0.8s ease forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+    background: rgba(212,168,67,0.05);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    animation: fadeSlideUp 0.9s ease forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+  }
+  .hero-title em {
+    color: var(--clay-light);
+    font-style: italic;
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(253,246,237,0.65);
+    margin: 1.8rem auto;
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeSlideUp 0.9s ease forwards;
+    opacity: 0;
+    animation-delay: 0.6s;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeSlideUp 0.9s ease forwards;
+    opacity: 0;
+    animation-delay: 0.8s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--clay), var(--clay-light));
+    color: white;
+    border: none; border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(196,98,45,0.4);
+    text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(196,98,45,0.55); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(253,246,237,0.3);
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center; margin-top: 3rem;
+    animation: fadeSlideUp 0.9s ease forwards;
+    opacity: 0;
+    animation-delay: 1s;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(253,246,237,0.5);
+  }
+
+  /* SCROLLING TICKER */
+  .ticker-wrap {
+    background: var(--clay);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker-item {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    padding: 0 2rem;
+  }
+  .ticker-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: 0 1rem;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 7rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+
+  /* FOOD SHOWCASE - INTERACTIVE CARDS */
+  .showcase {
+    background: linear-gradient(135deg, var(--dark-brown), #1f0f07 50%, var(--dark-brown));
+    position: relative;
+    overflow: hidden;
+  }
+  .showcase::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(196,98,45,0.08), transparent 70%);
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--clay-light);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .food-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .food-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clay), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .food-card:hover::before { transform: scaleX(1); }
+  .food-card:hover {
+    background: rgba(196,98,45,0.1);
+    border-color: rgba(196,98,45,0.3);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  }
+
+  .food-card-icon {
+    width: 110px; height: 110px;
+    margin: 0 auto 1.5rem;
+    animation: iconBounce 4s ease-in-out infinite;
+  }
+  .food-card:nth-child(2) .food-card-icon { animation-delay: -1s; }
+  .food-card:nth-child(3) .food-card-icon { animation-delay: -2s; }
+  .food-card:nth-child(4) .food-card-icon { animation-delay: -0.5s; }
+  .food-card:nth-child(5) .food-card-icon { animation-delay: -1.5s; }
+  .food-card:nth-child(6) .food-card-icon { animation-delay: -3s; }
+
+  @keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .food-card:hover .food-card-icon { animation: iconSpin 0.6s ease; }
+  @keyframes iconSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.15); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+
+  .food-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .food-card-desc {
+    font-size: 0.82rem; color: rgba(253,246,237,0.5);
+    line-height: 1.6; margin-bottom: 1rem;
+  }
+  .food-card-price {
+    font-family: 'DM Mono', monospace;
+    color: var(--gold-light); font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  /* AMBIENT FOOD SCENE */
+  .ambient-section {
+    position: relative;
+    background: var(--cream);
+    color: var(--espresso);
+    overflow: hidden;
+    padding: 7rem 0;
+  }
+  .ambient-bg-food {
+    position: absolute;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .ambient-bg-food.left { left: -60px; top: 50%; transform: translateY(-50%); }
+  .ambient-bg-food.right { right: -60px; top: 50%; transform: translateY(-50%) scaleX(-1); }
+
+  .ambient-content { position: relative; z-index: 2; }
+  .ambient-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--espresso);
+    line-height: 1.05;
+  }
+  .ambient-title em { color: var(--clay); font-style: italic; }
+  .ambient-text {
+    font-size: 1rem; color: rgba(26,14,8,0.65);
+    line-height: 1.8; max-width: 480px;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .ambient-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .review-cards-stack { position: relative; height: 320px; }
+  .review-card-item {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(26,14,8,0.15);
+    width: 85%;
+    transition: all 0.4s;
+  }
+  .review-card-item:nth-child(1) { top: 0; left: 0; transform: rotate(-3deg); z-index: 1; }
+  .review-card-item:nth-child(2) { top: 40px; left: 20px; transform: rotate(1deg); z-index: 2; }
+  .review-card-item:nth-child(3) { top: 80px; left: 10px; transform: rotate(-1deg); z-index: 3; }
+  .review-card-item:nth-child(3):hover { transform: rotate(0deg) translateY(-5px) scale(1.02); z-index: 10; }
+  .review-star { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.6rem; }
+  .review-text { font-size: 0.82rem; color: var(--espresso); line-height: 1.6; margin-bottom: 0.8rem; }
+  .review-author { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--clay); }
+
+  /* MENU SECTION */
+  .menu-section {
+    background: var(--dark-brown);
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-section::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,168,67,0.06), transparent 70%);
+    pointer-events: none;
+  }
+
+  .menu-tabs {
+    display: flex; gap: 0.5rem;
+    background: rgba(255,255,255,0.04);
+    padding: 0.4rem;
+    border-radius: 50px;
+    margin-bottom: 3rem;
+    width: fit-content;
+  }
+  .menu-tab {
+    padding: 0.65rem 1.5rem;
+    border: none; background: transparent;
+    color: rgba(253,246,237,0.5);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem; font-weight: 600;
+    border-radius: 50px; cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .menu-tab.active {
+    background: var(--clay);
+    color: white;
+    box-shadow: 0 4px 15px rgba(196,98,45,0.4);
+  }
+
+  .menu-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .menu-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 1.2rem 1.5rem;
+    transition: all 0.3s;
+  }
+  .menu-item:hover {
+    background: rgba(196,98,45,0.08);
+    border-color: rgba(196,98,45,0.25);
+    transform: translateX(5px);
+  }
+  .menu-item-icon { width: 52px; height: 52px; flex-shrink: 0; }
+  .menu-item-info { flex: 1; }
+  .menu-item-name { font-weight: 600; font-size: 0.92rem; color: var(--cream); margin-bottom: 0.2rem; }
+  .menu-item-desc { font-size: 0.74rem; color: rgba(253,246,237,0.45); }
+  .menu-item-price { font-family: 'DM Mono', monospace; color: var(--gold); font-size: 0.9rem; flex-shrink: 0; }
+
+  /* VISIT SECTION */
+  .visit-section {
+    background: linear-gradient(135deg, #1f0f07, var(--espresso));
+    position: relative; overflow: hidden;
+  }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .info-block { margin-bottom: 2.5rem; }
+  .info-block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--clay-light); margin-bottom: 0.8rem;
+  }
+  .info-block-value { font-size: 1rem; color: var(--cream); line-height: 1.7; }
+  .hours-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .hours-row.today { color: var(--gold); }
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(74,222,128,0.1);
+    color: #4ade80; border: 1px solid rgba(74,222,128,0.2);
+    border-radius: 50px; padding: 0.35rem 0.9rem;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 1.5px;
+  }
+  .open-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .map-visual {
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    height: 340px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(196,98,45,0.08) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(196,98,45,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-pin {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    animation: pinBounce 2.5s ease-in-out infinite;
+  }
+  @keyframes pinBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .pin-ring {
+    position: absolute; bottom: 0;
+    width: 50px; height: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: shadowScale 2.5s ease-in-out infinite;
+  }
+  @keyframes shadowScale {
+    0%, 100% { transform: scaleX(1); opacity: 0.4; }
+    50% { transform: scaleX(0.7); opacity: 0.2; }
+  }
+  .map-label {
+    position: absolute; bottom: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--cream);
+    text-align: center;
+  }
+  .map-label small { display: block; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--clay-light); margin-bottom: 0.2rem; font-style: normal; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-brown);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 0;
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+  .footer-logo span { color: var(--clay-light); font-style: italic; }
+  .footer-info { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(253,246,237,0.3); }
+  .footer-phone { font-family: 'Syne', sans-serif; color: var(--cream); font-size: 1rem; text-decoration: none; transition: color 0.3s; }
+  .footer-phone:hover { color: var(--gold); }
+
+  /* KEYFRAMES */
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal-left.revealed { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+  /* TAB PANELS */
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .food-grid { grid-template-columns: 1fr; }
+    .ambient-layout { grid-template-columns: 1fr; }
+    .visit-grid { grid-template-columns: 1fr; }
+    .menu-panel.active { grid-template-columns: 1fr; }
+    .food-coffee, .food-pizza, .food-bowl, .food-donut, .food-chili, .food-cup2, .food-naan { transform: scale(0.55); }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSORS -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Clay<span>Cup</span></div>
+  <ul class="nav-links">
+    <li><a href="#showcase">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- FLOATING COFFEE CUP -->
+  <div class="food-float food-coffee">
+    <svg width="120" height="130" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Steam -->
+      <path class="steam-path" d="M38 22 Q35 16 38 10" stroke="#d4a843" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+      <path class="steam-path" d="M50 18 Q47 12 50 6" stroke="#d4a843" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+      <path class="steam-path" d="M62 22 Q59 16 62 10" stroke="#d4a843" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+      <!-- Cup body -->
+      <path d="M20 35 L30 100 H90 L100 35 Z" fill="#c4622d" rx="4"/>
+      <!-- Coffee surface -->
+      <ellipse cx="60" cy="35" rx="40" ry="10" fill="#7c3516"/>
+      <!-- Cream swirl -->
+      <path d="M45 35 Q55 28 65 35 Q75 42 85 35" stroke="#fdf6ed" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <!-- Handle -->
+      <path d="M100 50 Q118 50 118 65 Q118 80 100 80" stroke="#c4622d" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Saucer -->
+      <ellipse cx="60" cy="105" rx="50" ry="10" fill="#a84b2a"/>
+      <ellipse cx="60" cy="103" rx="50" ry="8" fill="#c4622d" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <!-- FLOATING PIZZA -->
+  <div class="food-float food-pizza">
+    <svg width="130" height="130" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="pizza-slice">
+        <!-- Pizza base -->
+        <path d="M65 10 L10 110 L120 110 Z" fill="#e8845a"/>
+        <!-- Crust -->
+        <path d="M10 110 Q65 125 120 110" stroke="#c4622d" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <!-- Cheese -->
+        <path d="M65 15 L15 105 L115 105 Z" fill="#f0c96b" opacity="0.85"/>
+        <!-- Sauce patches -->
+        <circle cx="55" cy="70" r="10" fill="#c4622d" opacity="0.7"/>
+        <circle cx="78" cy="65" r="8" fill="#c4622d" opacity="0.7"/>
+        <circle cx="62" cy="90" r="9" fill="#c4622d" opacity="0.7"/>
+        <!-- Toppings (pepperoni) -->
+        <circle cx="55" cy="70" r="7" fill="#8b1a1a"/>
+        <circle cx="78" cy="65" r="6" fill="#8b1a1a"/>
+        <circle cx="62" cy="90" r="6" fill="#8b1a1a"/>
+        <!-- Basil leaves -->
+        <ellipse cx="68" cy="50" rx="5" ry="8" fill="#2d6a2d" transform="rotate(-20,68,50)"/>
+        <ellipse cx="48" cy="85" rx="4" ry="6" fill="#2d6a2d" transform="rotate(30,48,85)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- FLOATING BUTTER CHICKEN BOWL -->
+  <div class="food-float food-bowl">
+    <svg width="140" height="120" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bowl shadow -->
+      <ellipse cx="70" cy="112" rx="55" ry="8" fill="rgba(0,0,0,0.3)"/>
+      <!-- Bowl -->
+      <path d="M15 55 Q15 105 70 110 Q125 105 125 55 Z" fill="#c4622d"/>
+      <path d="M18 55 Q18 100 70 106 Q122 100 122 55 Z" fill="#a84b2a"/>
+      <!-- Curry surface -->
+      <ellipse cx="70" cy="55" rx="55" ry="15" fill="#d4771a"/>
+      <!-- Curry ripple -->
+      <ellipse cx="70" cy="55" rx="42" ry="10" fill="#e8932a" opacity="0.6"/>
+      <!-- Chicken pieces -->
+      <ellipse cx="55" cy="52" rx="12" ry="7" fill="#8b4513" transform="rotate(-15,55,52)"/>
+      <ellipse cx="80" cy="50" rx="10" ry="6" fill="#8b4513" transform="rotate(10,80,50)"/>
+      <ellipse cx="68" cy="58" rx="9" ry="5" fill="#7a3a0e"/>
+      <!-- Cream drizzle -->
+      <path d="M35 52 Q55 45 75 52 Q90 58 110 50" stroke="rgba(253,246,237,0.7)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Herbs -->
+      <circle cx="45" cy="50" r="3" fill="#3a7a3a"/>
+      <circle cx="92" cy="53" r="2.5" fill="#3a7a3a"/>
+      <!-- Bowl rim highlight -->
+      <ellipse cx="70" cy="55" rx="55" ry="15" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- FLOATING DONUT -->
+  <div class="food-float food-donut">
+    <svg width="120" height="100" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Donut shadow -->
+      <ellipse cx="60" cy="95" rx="48" ry="6" fill="rgba(0,0,0,0.25)"/>
+      <!-- Donut body -->
+      <path d="M10 50 A50 35 0 0 1 110 50 A50 35 0 0 1 10 50 Z" fill="#d4a843"/>
+      <!-- Glaze -->
+      <path d="M18 42 A42 28 0 0 1 102 42 A42 28 0 0 1 18 42 Z" fill="#f0c96b"/>
+      <!-- Center hole -->
+      <ellipse cx="60" cy="50" rx="18" ry="14" fill="transparent"/>
+      <path d="M42 50 A18 14 0 0 1 78 50 A18 14 0 0 1 42 50 Z" fill="#1a0e08"/>
+      <!-- Sprinkles -->
+      <rect x="30" y="36" width="12" height="4" rx="2" fill="#c4622d" transform="rotate(30,36,38)"/>
+      <rect x="60" y="30" width="10" height="4" rx="2" fill="#c4622d" transform="rotate(-20,65,32)"/>
+      <rect x="80" y="38" width="12" height="4" rx="2" fill="#a84b2a" transform="rotate(45,86,40)"/>
+      <rect x="45" y="55" width="10" height="3" rx="1.5" fill="#8b1a1a" transform="rotate(-10,50,57)"/>
+      <rect x="70" y="52" width="12" height="3" rx="1.5" fill="#c4622d" transform="rotate(20,76,54)"/>
+    </svg>
+  </div>
+
+  <!-- FLOATING CHILI -->
+  <div class="food-float food-chili">
+    <svg width="80" height="110" viewBox="0 0 80 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stem -->
+      <path d="M40 5 Q45 12 40 20" stroke="#3a7a3a" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- Leaf -->
+      <ellipse cx="47" cy="12" rx="10" ry="5" fill="#3a7a3a" transform="rotate(-30,47,12)"/>
+      <!-- Chili body -->
+      <path d="M30 22 Q10 40 10 65 Q10 95 38 105 Q40 106 42 105 Q70 95 70 65 Q70 40 50 22 Z" fill="#c4622d"/>
+      <!-- Highlight -->
+      <path d="M34 25 Q20 42 20 65 Q20 85 32 95" stroke="rgba(255,255,255,0.2)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- Tip -->
+      <path d="M38 105 Q40 108 42 105" stroke="#a84b2a" stroke-width="3" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- FLOATING CUP2 (Iced Coffee) -->
+  <div class="food-float food-cup2">
+    <svg width="90" height="120" viewBox="0 0 90 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Glass -->
+      <path d="M18 30 L8 110 H82 L72 30 Z" fill="rgba(196,98,45,0.15)" stroke="rgba(196,98,45,0.4)" stroke-width="2"/>
+      <!-- Iced coffee layers -->
+      <rect x="12" y="60" width="66" height="45" rx="2" fill="rgba(120,60,10,0.6)"/>
+      <rect x="12" y="45" width="66" height="18" rx="2" fill="rgba(253,246,237,0.7)"/>
+      <rect x="12" y="30" width="66" height="18" rx="2" fill="rgba(180,130,80,0.5)"/>
+      <!-- Ice cubes -->
+      <rect x="20" y="65" width="18" height="18" rx="4" fill="rgba(200,230,255,0.5)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      <rect x="44" y="70" width="16" height="16" rx="4" fill="rgba(200,230,255,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      <!-- Straw -->
+      <rect x="55" y="5" width="6" height="80" rx="3" fill="#e8845a"/>
+      <rect x="55" y="5" width="6" height="20" rx="3" fill="#c4622d"/>
+    </svg>
+  </div>
+
+  <!-- FLOATING NAAN -->
+  <div class="food-float food-naan">
+    <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Naan bread -->
+      <ellipse cx="60" cy="50" rx="55" ry="38" fill="#d4a843" transform="rotate(-10,60,50)"/>
+      <ellipse cx="58" cy="48" rx="48" ry="32" fill="#e8c568" transform="rotate(-10,58,48)"/>
+      <!-- Char marks -->
+      <ellipse cx="35" cy="40" rx="10" ry="6" fill="rgba(100,50,0,0.4)" transform="rotate(-10,35,40)"/>
+      <ellipse cx="75" cy="55" rx="12" ry="5" fill="rgba(100,50,0,0.4)" transform="rotate(-10,75,55)"/>
+      <ellipse cx="55" cy="62" rx="8" ry="4" fill="rgba(100,50,0,0.35)" transform="rotate(-10,55,62)"/>
+      <!-- Butter pool -->
+      <ellipse cx="60" cy="45" rx="22" ry="12" fill="rgba(255,220,100,0.5)" transform="rotate(-5,60,45)"/>
+      <!-- Herbs -->
+      <circle cx="50" cy="42" r="3" fill="#3a7a3a"/>
+      <circle cx="68" cy="50" r="2.5" fill="#3a7a3a"/>
+      <circle cx="42" cy="52" r="2" fill="#3a7a3a"/>
+    </svg>
+  </div>
+
+  <!-- HERO CONTENT -->
+  <div class="hero-content">
+    <div class="hero-badge">Est. Baramulla, Kashmir</div>
+    <h1 class="hero-title">
+      The Clay<em>Cup Cafe</em>
+    </h1>
+    <p class="hero-sub">
+      Where rustic warmth meets incredible flavors. A soulful hangout in the heart of Baramulla — cozy vibes, great food, unforgettable moments.
+    </p>
+    <div class="hero-ctas">
+      <a href="#showcase" class="btn-primary">Explore Menu</a>
+      <a href="tel:+919149680794" class="btn-outline">Call +91 91496 80794</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">4.8</span>
+        <span class="stat-label">Google Rating</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">77+</span>
+        <span class="stat-label">Happy Reviews</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">200</span>
+        <span class="stat-label">Max per person</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Butter Chicken</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kehwa Tea</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Clay Chai</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Fresh Naan</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Iced Coffee</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Wazwan Delights</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kashmiri Pink Tea</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Crispy Pizza</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Dine-In Open Now</span><span class="ticker-dot"></span>
+    <!-- repeat for seamless -->
+    <span class="ticker-item">Butter Chicken</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kehwa Tea</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Clay Chai</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Fresh Naan</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Iced Coffee</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Wazwan Delights</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kashmiri Pink Tea</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Crispy Pizza</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Dine-In Open Now</span><span class="ticker-dot"></span>
+  </div>
+</div>
+
+<!-- FOOD SHOWCASE -->
+<section class="showcase" id="showcase">
+  <div class="container">
+    <span class="section-label reveal">Our Signature Dishes</span>
+    <h2 class="section-title reveal">Taste the <em>soul</em><br>of Kashmir</h2>
+
+    <div class="food-grid">
+
+      <!-- Card 1: Butter Chicken -->
+      <div class="food-card reveal">
+        <div class="food-card-icon">
+          <svg viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="92" rx="48" ry="8" fill="rgba(0,0,0,0.3)"/>
+            <path d="M10 48 Q10 88 55 94 Q100 88 100 48 Z" fill="#c4622d"/>
+            <path d="M13 48 Q13 84 55 90 Q97 84 97 48 Z" fill="#a84b2a"/>
+            <ellipse cx="55" cy="48" rx="45" ry="13" fill="#d4771a"/>
+            <ellipse cx="55" cy="48" rx="34" ry="9" fill="#e8932a" opacity="0.6"/>
+            <ellipse cx="40" cy="45" rx="11" ry="6" fill="#7a3a0e" transform="rotate(-10,40,45)"/>
+            <ellipse cx="68" cy="43" rx="9" ry="5" fill="#7a3a0e" transform="rotate(8,68,43)"/>
+            <path d="M28 45 Q45 38 62 45 Q75 51 92 43" stroke="rgba(253,246,237,0.6)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="35" cy="44" r="2.5" fill="#3a7a3a"/>
+            <circle cx="76" cy="46" r="2" fill="#3a7a3a"/>
+          </svg>
+        </div>
+        <div class="food-card-name">Butter Chicken</div>
+        <div class="food-card-desc">Rich, creamy tomato gravy with tender chicken — Kashmir's favorite comfort bowl.</div>
+        <div class="food-card-price">from Rs. 120</div>
+      </div>
+
+      <!-- Card 2: Pizza -->
+      <div class="food-card reveal" style="transition-delay:0.1s">
+        <div class="food-card-icon">
+          <svg viewBox="0 0 110 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M55 5 L5 100 L105 100 Z" fill="#e8845a"/>
+            <path d="M5 100 Q55 116 105 100" stroke="#c4622d" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <path d="M55 10 L10 96 L100 96 Z" fill="#f0c96b" opacity="0.85"/>
+            <path d="M55 10 L15 94 L95 94 Z" fill="#c4622d" opacity="0.35"/>
+            <circle cx="47" cy="66" r="9" fill="#8b1a1a"/>
+            <circle cx="70" cy="60" r="7" fill="#8b1a1a"/>
+            <circle cx="55" cy="80" r="7.5" fill="#8b1a1a"/>
+            <ellipse cx="60" cy="42" rx="4" ry="6" fill="#2d6a2d" transform="rotate(-15,60,42)"/>
+            <ellipse cx="40" cy="78" rx="3.5" ry="5" fill="#2d6a2d" transform="rotate(25,40,78)"/>
+          </svg>
+        </div>
+        <div class="food-card-name">Clay Pizza</div>
+        <div class="food-card-desc">Wood-fired crisp crust, house tomato base, premium toppings baked to perfection.</div>
+        <div class="food-card-price">from Rs. 150</div>
+      </div>
+
+      <!-- Card 3: Kashmiri Chai -->
+      <div class="food-card reveal" style="transition-delay:0.2s">
+        <div class="food-card-icon">
+          <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="steam-path" d="M32 18 Q29 12 32 6" stroke="#e8845a" stroke-width="2" fill="none"/>
+            <path class="steam-path" d="M45 14 Q42 8 45 2" stroke="#e8845a" stroke-width="2" fill="none" style="animation-delay:0.4s"/>
+            <path class="steam-path" d="M58 18 Q55 12 58 6" stroke="#e8845a" stroke-width="2" fill="none" style="animation-delay:0.8s"/>
+            <path d="M15 28 L22 90 H80 L87 28 Z" fill="#d4a843" rx="4"/>
+            <ellipse cx="51" cy="28" rx="36" ry="9" fill="#c4622d"/>
+            <!-- Pink tea surface -->
+            <ellipse cx="51" cy="28" rx="30" ry="7" fill="#e8a0b0" opacity="0.8"/>
+            <path d="M28 26 Q42 20 56 26 Q68 32 80 26" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M87 42 Q102 42 102 55 Q102 68 87 68" stroke="#d4a843" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <ellipse cx="51" cy="94" rx="44" ry="9" fill="#c4622d"/>
+            <ellipse cx="51" cy="92" rx="44" ry="7" fill="#d4a843" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="food-card-name">Kashmiri Pink Chai</div>
+        <div class="food-card-desc">Traditional noon chai with cardamom, rose petals and a swirl of cream on top.</div>
+        <div class="food-card-price">from Rs. 40</div>
+      </div>
+
+      <!-- Card 4: Kehwa -->
+      <div class="food-card reveal" style="transition-delay:0.15s">
+        <div class="food-card-icon">
+          <svg viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="steam-path" d="M38 16 Q35 10 38 4" stroke="#d4a843" stroke-width="2" fill="none"/>
+            <path class="steam-path" d="M52 12 Q49 6 52 0" stroke="#d4a843" stroke-width="2" fill="none" style="animation-delay:0.5s"/>
+            <!-- Glass teapot -->
+            <ellipse cx="55" cy="55" rx="38" ry="40" fill="rgba(212,168,67,0.15)" stroke="rgba(212,168,67,0.5)" stroke-width="2"/>
+            <!-- Tea inside -->
+            <ellipse cx="55" cy="70" rx="28" ry="25" fill="rgba(180,100,20,0.5)"/>
+            <!-- Spout -->
+            <path d="M17 48 Q5 40 8 30" stroke="rgba(212,168,67,0.5)" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Handle -->
+            <path d="M93 42 Q108 42 108 55 Q108 68 93 68" stroke="rgba(212,168,67,0.5)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <!-- Lid -->
+            <ellipse cx="55" cy="15" rx="28" ry="8" fill="#d4a843"/>
+            <circle cx="55" cy="9" r="5" fill="#c4622d"/>
+            <!-- Saffron strands inside -->
+            <path d="M45 65 Q55 58 65 65" stroke="#e8932a" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M40 72 Q55 65 70 72" stroke="#e8932a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="food-card-name">Kehwa</div>
+        <div class="food-card-desc">Fragrant green tea with saffron, cinnamon, almonds and cardamom — pure Kashmir.</div>
+        <div class="food-card-price">from Rs. 35</div>
+      </div>
+
+      <!-- Card 5: Naan -->
+      <div class="food-card reveal" style="transition-delay:0.25s">
+        <div class="food-card-icon">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="48" rx="54" ry="37" fill="#d4a843" transform="rotate(-8,60,48)"/>
+            <ellipse cx="58" cy="46" rx="46" ry="30" fill="#e8c568" transform="rotate(-8,58,46)"/>
+            <ellipse cx="36" cy="40" rx="9" ry="5" fill="rgba(100,50,0,0.4)" transform="rotate(-8,36,40)"/>
+            <ellipse cx="74" cy="52" rx="11" ry="4.5" fill="rgba(100,50,0,0.4)" transform="rotate(-8,74,52)"/>
+            <ellipse cx="54" cy="58" rx="7" ry="4" fill="rgba(100,50,0,0.35)" transform="rotate(-8,54,58)"/>
+            <ellipse cx="60" cy="44" rx="20" ry="10" fill="rgba(255,220,100,0.5)" transform="rotate(-8,60,44)"/>
+            <circle cx="48" cy="41" r="3" fill="#3a7a3a"/>
+            <circle cx="66" cy="49" r="2.5" fill="#3a7a3a"/>
+            <circle cx="40" cy="51" r="2" fill="#3a7a3a"/>
+          </svg>
+        </div>
+        <div class="food-card-name">Butter Naan</div>
+        <div class="food-card-desc">Soft tandoor-baked naan glazed with melted butter and fresh garlic herbs.</div>
+        <div class="food-card-price">from Rs. 25</div>
+      </div>
+
+      <!-- Card 6: Iced Latte -->
+      <div class="food-card reveal" style="transition-delay:0.3s">
+        <div class="food-card-icon">
+          <svg viewBox="0 0 90 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 28 L8 108 H82 L72 28 Z" fill="rgba(196,98,45,0.18)" stroke="rgba(196,98,45,0.45)" stroke-width="2" rx="4"/>
+            <rect x="12" y="58" width="66" height="46" rx="2" fill="rgba(120,60,10,0.55)"/>
+            <rect x="12" y="42" width="66" height="19" rx="2" fill="rgba(253,246,237,0.65)"/>
+            <rect x="12" y="28" width="66" height="17" rx="2" fill="rgba(180,130,80,0.45)"/>
+            <rect x="18" y="62" width="17" height="17" rx="4" fill="rgba(200,230,255,0.5)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <rect x="42" y="66" width="15" height="15" rx="4" fill="rgba(200,230,255,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <rect x="55" y="2" width="5" height="80" rx="2.5" fill="#e8845a"/>
+            <rect x="55" y="2" width="5" height="18" rx="2.5" fill="#c4622d"/>
+          </svg>
+        </div>
+        <div class="food-card-name">Iced Latte</div>
+        <div class="food-card-desc">Cold-brewed espresso over crushed ice, topped with velvet oat milk foam.</div>
+        <div class="food-card-price">from Rs. 80</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="ambient-section" id="reviews">
+  <!-- Big bg food silhouettes -->
+  <div class="ambient-bg-food left">
+    <svg width="280" height="280" viewBox="0 0 110 110" fill="none">
+      <path d="M55 5 L5 100 L105 100 Z" fill="#c4622d"/>
+      <circle cx="47" cy="66" r="12" fill="#a84b2a"/>
+      <circle cx="70" cy="60" r="9" fill="#a84b2a"/>
+    </svg>
+  </div>
+  <div class="ambient-bg-food right">
+    <svg width="280" height="280" viewBox="0 0 140 120" fill="none">
+      <path d="M15 55 Q15 105 70 110 Q125 105 125 55 Z" fill="#c4622d"/>
+      <ellipse cx="70" cy="55" rx="55" ry="15" fill="#a84b2a"/>
+    </svg>
+  </div>
+
+  <div class="container ambient-content">
+    <div class="ambient-layout">
+      <div class="reveal-left">
+        <span class="section-label" style="color:var(--clay)">What people say</span>
+        <h2 class="ambient-title">Real <em>love</em><br>from real<br>guests.</h2>
+        <p class="ambient-text">
+          Baramulla's most talked-about new cafe. People keep coming back for the vibe, the food, and a warmth you can't find elsewhere.
+        </p>
+        <a href="tel:+919149680794" class="btn-primary">Book a Table</a>
+      </div>
+      <div class="review-cards-stack reveal-right">
+        <div class="review-card-item">
+          <div class="review-star">***** </div>
+          <p class="review-text">"Finally, a spot in Baramulla with a real soul! The Claycup Cafe is easily one of the most aesthetic hangouts in town. The warm lighting and the unique clay theme give it such a cozy, rustic feel."</p>
+          <div class="review-author">Dr. Shahid Ud Din Wani - Local Guide</div>
+        </div>
+        <div class="review-card-item">
+          <div class="review-star">*****</div>
+          <p class="review-text">"Everything here was very tasty; the quality was good, the quantity was also good, and everything was at a reasonable price."</p>
+          <div class="review-author">Qureshi Maliha - Local Guide</div>
+        </div>
+        <div class="review-card-item">
+          <div class="review-star">*****</div>
+          <p class="review-text">"Totally 5/5 because of great food and atmosphere! Awesome service and amazing food quality. Cozy, great vibes — new place, nice place."</p>
+          <div class="review-author">Hemang Kuchroo - Local Guide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION -->
+<section class="menu-section">
+  <div class="container">
+    <span class="section-label reveal">Full Menu</span>
+    <h2 class="section-title reveal">Something for <em>every craving</em></h2>
+
+    <div class="menu-tabs reveal" style="margin-top:2.5rem">
+      <button class="menu-tab active" onclick="switchTab('hot')">Hot Drinks</button>
+      <button class="menu-tab" onclick="switchTab('cold')">Cold Drinks</button>
+      <button class="menu-tab" onclick="switchTab('food')">Food</button>
+    </div>
+
+    <!-- HOT DRINKS -->
+    <div class="menu-panel active" id="tab-hot">
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M8 16 L12 46 H40 L44 16 Z" fill="#c4622d" opacity="0.8"/>
+          <ellipse cx="26" cy="16" rx="18" ry="5" fill="#e8845a"/>
+          <path d="M44 22 Q52 22 52 29 Q52 36 44 36" stroke="#c4622d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Kashmiri Kehwa</div>
+          <div class="menu-item-desc">Saffron, cardamom, cinnamon, almonds</div>
+        </div>
+        <div class="menu-item-price">Rs. 35</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M8 16 L12 46 H40 L44 16 Z" fill="#e8a0b0" opacity="0.8"/>
+          <ellipse cx="26" cy="16" rx="18" ry="5" fill="#f0c0cc"/>
+          <path d="M44 22 Q52 22 52 29 Q52 36 44 36" stroke="#e8a0b0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pink Noon Chai</div>
+          <div class="menu-item-desc">Traditional Kashmiri pink tea with cream</div>
+        </div>
+        <div class="menu-item-price">Rs. 40</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M8 16 L12 46 H40 L44 16 Z" fill="#7c3516" opacity="0.9"/>
+          <ellipse cx="26" cy="16" rx="18" ry="5" fill="#c4622d"/>
+          <path d="M44 22 Q52 22 52 29 Q52 36 44 36" stroke="#7c3516" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Espresso</div>
+          <div class="menu-item-desc">Double shot, rich dark roast</div>
+        </div>
+        <div class="menu-item-price">Rs. 60</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M8 16 L12 46 H40 L44 16 Z" fill="#c4622d" opacity="0.6"/>
+          <ellipse cx="26" cy="16" rx="18" ry="5" fill="#fdf6ed" opacity="0.8"/>
+          <ellipse cx="26" cy="16" rx="10" ry="3" fill="#c4622d"/>
+          <path d="M44 22 Q52 22 52 29 Q52 36 44 36" stroke="#c4622d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Cappuccino</div>
+          <div class="menu-item-desc">Steamed milk foam with espresso art</div>
+        </div>
+        <div class="menu-item-price">Rs. 80</div>
+      </div>
+    </div>
+
+    <!-- COLD DRINKS -->
+    <div class="menu-panel" id="tab-cold">
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M12 14 L6 48 H46 L40 14 Z" fill="rgba(196,98,45,0.2)" stroke="rgba(196,98,45,0.5)" stroke-width="1.5"/>
+          <rect x="8" y="28" width="36" height="18" rx="1" fill="rgba(120,60,10,0.5)"/>
+          <rect x="8" y="20" width="36" height="10" rx="1" fill="rgba(253,246,237,0.6)"/>
+          <rect x="32" y="2" width="4" height="40" rx="2" fill="#e8845a"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Iced Latte</div>
+          <div class="menu-item-desc">Cold brew over ice, oat milk foam</div>
+        </div>
+        <div class="menu-item-price">Rs. 90</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M12 14 L6 48 H46 L40 14 Z" fill="rgba(212,168,67,0.2)" stroke="rgba(212,168,67,0.5)" stroke-width="1.5"/>
+          <rect x="8" y="25" width="36" height="21" rx="1" fill="rgba(212,168,67,0.4)"/>
+          <rect x="8" y="14" width="36" height="13" rx="1" fill="rgba(253,246,237,0.5)"/>
+          <rect x="32" y="2" width="4" height="40" rx="2" fill="#d4a843"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Mango Shake</div>
+          <div class="menu-item-desc">Fresh mango blended with cream</div>
+        </div>
+        <div class="menu-item-price">Rs. 75</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M12 14 L6 48 H46 L40 14 Z" fill="rgba(100,60,180,0.15)" stroke="rgba(150,100,200,0.5)" stroke-width="1.5"/>
+          <rect x="8" y="28" width="36" height="18" rx="1" fill="rgba(100,60,180,0.3)"/>
+          <rect x="8" y="14" width="36" height="16" rx="1" fill="rgba(253,246,237,0.5)"/>
+          <rect x="30" y="2" width="4" height="40" rx="2" fill="#c4622d"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Blueberry Smoothie</div>
+          <div class="menu-item-desc">Fresh blueberries, yoghurt, honey</div>
+        </div>
+        <div class="menu-item-price">Rs. 85</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M12 14 L6 48 H46 L40 14 Z" fill="rgba(196,98,45,0.15)" stroke="rgba(196,98,45,0.4)" stroke-width="1.5"/>
+          <rect x="8" y="25" width="36" height="21" rx="1" fill="rgba(100,50,10,0.5)"/>
+          <ellipse cx="20" cy="32" rx="7" ry="7" fill="rgba(200,230,255,0.4)"/>
+          <ellipse cx="34" cy="35" rx="6" ry="6" fill="rgba(200,230,255,0.35)"/>
+          <rect x="30" y="2" width="4" height="40" rx="2" fill="#e8845a"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Cold Brew</div>
+          <div class="menu-item-desc">12-hour steeped, served over ice</div>
+        </div>
+        <div class="menu-item-price">Rs. 100</div>
+      </div>
+    </div>
+
+    <!-- FOOD -->
+    <div class="menu-panel" id="tab-food">
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M26 4 L4 48 L48 48 Z" fill="#e8845a"/>
+          <path d="M4 48 Q26 56 48 48" stroke="#c4622d" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M26 6 L7 46 L45 46 Z" fill="#f0c96b" opacity="0.8"/>
+          <circle cx="24" cy="33" r="5" fill="#8b1a1a"/>
+          <circle cx="36" cy="28" r="4" fill="#8b1a1a"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Clay Pizza</div>
+          <div class="menu-item-desc">Margherita or Pepperoni</div>
+        </div>
+        <div class="menu-item-price">from Rs. 150</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M4 22 Q4 45 26 48 Q48 45 48 22 Z" fill="#c4622d"/>
+          <ellipse cx="26" cy="22" rx="22" ry="7" fill="#d4771a"/>
+          <ellipse cx="18" cy="20" rx="5" ry="3" fill="#7a3a0e" transform="rotate(-10,18,20)"/>
+          <ellipse cx="34" cy="19" rx="4" ry="2.5" fill="#7a3a0e"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Butter Chicken</div>
+          <div class="menu-item-desc">Served with naan or rice</div>
+        </div>
+        <div class="menu-item-price">from Rs. 120</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <ellipse cx="26" cy="28" rx="24" ry="18" fill="#d4a843" transform="rotate(-5,26,28)"/>
+          <ellipse cx="25" cy="27" rx="20" ry="14" fill="#e8c568" transform="rotate(-5,25,27)"/>
+          <ellipse cx="18" cy="26" rx="5" ry="3" fill="rgba(100,50,0,0.4)" transform="rotate(-5,18,26)"/>
+          <ellipse cx="34" cy="29" rx="5" ry="2.5" fill="rgba(100,50,0,0.4)" transform="rotate(-5,34,29)"/>
+          <ellipse cx="26" cy="25" rx="10" ry="5" fill="rgba(255,220,100,0.5)"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Butter Naan</div>
+          <div class="menu-item-desc">Tandoor-baked with garlic herb butter</div>
+        </div>
+        <div class="menu-item-price">Rs. 25</div>
+      </div>
+      <div class="menu-item">
+        <svg class="menu-item-icon" viewBox="0 0 52 52" fill="none">
+          <rect x="6" y="30" width="40" height="14" rx="7" fill="#c4622d"/>
+          <rect x="6" y="22" width="40" height="12" rx="2" fill="#e8c568"/>
+          <circle cx="20" cy="26" r="3" fill="#c4622d"/>
+          <circle cx="32" cy="26" r="3" fill="#7a3a0e"/>
+          <rect x="10" y="18" width="32" height="6" rx="3" fill="#d4a843"/>
+        </svg>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Veg Burger</div>
+          <div class="menu-item-desc">Crispy patty, fresh veggies, special sauce</div>
+        </div>
+        <div class="menu-item-price">Rs. 90</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISIT SECTION -->
+<section class="visit-section" id="visit">
+  <div class="container">
+    <span class="section-label reveal">Find Us</span>
+    <h2 class="section-title reveal">Come <em>visit us</em></h2>
+
+    <div class="visit-grid" style="margin-top:3.5rem">
+      <div class="reveal-left">
+        <div class="info-block">
+          <div class="info-block-label">Status</div>
+          <div class="open-badge"><span class="open-dot"></span> Open Now</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Hours</div>
+          <div class="info-block-value">
+            <div class="hours-row"><span>Monday - Friday</span><span>9:00 AM - 11:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>9:00 AM - 11:00 PM</span></div>
+            <div class="hours-row today"><span>Sunday</span><span>9:00 AM - 11:00 PM</span></div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Address</div>
+          <div class="info-block-value">Pan Chowk, Kanth Bagh<br>Baramulla, J&amp;K 193103</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Phone</div>
+          <div class="info-block-value"><a href="tel:+919149680794" class="footer-phone">+91 91496 80794</a></div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Services</div>
+          <div class="info-block-value" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:0.3rem">
+            <span style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:1.5px;background:rgba(255,255,255,0.06);padding:0.4rem 0.8rem;border-radius:50px;border:1px solid rgba(255,255,255,0.1)">Dine-In</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:1.5px;background:rgba(255,255,255,0.06);padding:0.4rem 0.8rem;border-radius:50px;border:1px solid rgba(255,255,255,0.1)">Delivery</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:1.5px;background:rgba(255,255,255,0.06);padding:0.4rem 0.8rem;border-radius:50px;border:1px solid rgba(255,255,255,0.1)">Takeaway</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="map-visual">
+          <div class="map-grid"></div>
+          <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
+            <div class="map-pin">
+              <svg width="52" height="70" viewBox="0 0 52 70" fill="none">
+                <path d="M26 0 C11.6 0 0 11.6 0 26 C0 44 26 70 26 70 C26 70 52 44 52 26 C52 11.6 40.4 0 26 0Z" fill="#c4622d"/>
+                <circle cx="26" cy="26" r="12" fill="white" opacity="0.9"/>
+                <path d="M26 8 L12 32 H40 Z" fill="#c4622d" opacity="0.7"/>
+              </svg>
+              <div class="pin-ring"></div>
+            </div>
+          </div>
+          <div class="map-label">
+            <small>Pan Chowk, Baramulla</small>
+            The ClayCup Cafe
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=ClayCup+Cafe+Baramulla" target="_blank" rel="noopener" style="display:block;margin-top:1rem">
+          <button class="btn-primary" style="width:100%;font-size:0.85rem;padding:0.9rem 1.5rem;border-radius:12px;cursor:pointer">
+            Open in Google Maps
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">Clay<span>Cup</span></div>
+    <div class="footer-info">Pan Chowk, Kanth Bagh, Baramulla, J&amp;K</div>
+    <a href="tel:+919149680794" class="footer-phone">+91 91496 80794</a>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+    ring.style.left = mouseX + 'px';
+    ring.style.top = mouseY + 'px';
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('revealed'), 80);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // MENU TABS
+  function switchTab(tab) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+</script>
+</body>
+</html>
